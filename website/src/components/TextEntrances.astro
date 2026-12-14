@@ -1,0 +1,54 @@
+<script>
+  const motionPreference = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (motionPreference && !motionPreference.matches && typeof window.IntersectionObserver === 'function' && typeof Element.prototype.animate === 'function') {
+    const desktop = window.matchMedia('(min-width: 761px)');
+    const pending = new Set<HTMLElement>();
+    const active = new Map<HTMLElement, Animation>();
+    const isFragmentDestination = (target: HTMLElement) => {
+      const destination = document.querySelector(':target');
+      return destination && (target.contains(destination) || destination.contains(target));
+    };
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const target = entry.target as HTMLElement;
+        if (!entry.isIntersecting || !pending.delete(target)) continue;
+        observer.unobserve(target);
+        if (motionPreference.matches || document.hidden || target.contains(document.activeElement) || isFragmentDestination(target)) continue;
+
+        // All text is visible by default; only an offscreen block's first entrance is enhanced.
+        const animation = target.animate([
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'none' },
+        ], {
+          duration: 380,
+          delay: desktop.matches ? Number(target.dataset.entranceDelay) || 0 : 0,
+          easing: 'cubic-bezier(.2, .7, .3, 1)',
+          fill: 'backwards',
+        });
+        active.set(target, animation);
+        animation.onfinish = animation.oncancel = () => active.delete(target);
+      }
+    }, { rootMargin: '0px 0px 24px 0px' });
+
+    for (const target of document.querySelectorAll<HTMLElement>('[data-text-entrance]')) {
+      if (target.getBoundingClientRect().top < window.innerHeight || target.contains(document.activeElement) || isFragmentDestination(target)) continue;
+      pending.add(target);
+      observer.observe(target);
+      target.addEventListener('focusin', () => {
+        pending.delete(target);
+        observer.unobserve(target);
+        active.get(target)?.cancel();
+      });
+    }
+
+    motionPreference.addEventListener('change', () => {
+      if (!motionPreference.matches) return;
+      pending.clear();
+      observer.disconnect();
+      active.forEach((animation) => animation.cancel());
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) active.forEach((animation) => animation.cancel());
+    });
+  }
+</script>

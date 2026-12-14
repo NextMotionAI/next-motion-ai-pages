@@ -12,8 +12,8 @@
 <style>
   .discovery-field { position: relative; width: min(100%, 680px); aspect-ratio: 1; margin: 0 auto; isolation: isolate; }
   .discovery-glow { position: absolute; inset: 8% 0 5%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, #b6dbd9 0, #e2f0e9 45%, transparent 72%); filter: blur(26px); }
-  img { position: absolute; top: -7%; left: -8%; display: block; width: 116%; height: 116%; max-width: none; object-fit: contain; filter: drop-shadow(0 28px 38px #315c6533); animation: sculpture-drift 10s ease-in-out infinite alternate; }
-  @keyframes sculpture-drift { to { transform: translateY(-7px) rotate(.6deg); } }
+  img { position: absolute; top: -7%; left: -8%; display: block; width: 116%; height: 116%; max-width: none; object-fit: contain; filter: drop-shadow(0 28px 38px #315c6533); animation: sculpture-settle 1.4s cubic-bezier(.2, .7, .3, 1); }
+  @keyframes sculpture-settle { from { transform: translateY(7px) rotate(.6deg); } to { transform: none; } }
   @media (max-width: 760px) {
     .discovery-field { width: min(100%, 500px); margin-top: .5rem; }
     img { top: -10%; left: -13%; width: 126%; height: 126%; }

@@ -8,6 +8,12 @@ project: peptide-mhc-binding
 published: true
 ---
 
+## The takeaway
+
+- A 100-query replay uses recorded yeast-display screen calls to test how efficiently peptide selection strategies recover positive calls.
+- Fixed NetMHCpan ranking recovered an average of **72.25 calls by query 100** across four HLA-C development tasks; seeded random selection averaged **1.64**.
+- Whether reinforcement learning can improve on that baseline remains unproven. These replay results are not new experimental validation and do not establish cellular presentation, T-cell recognition, or therapeutic efficacy.
+
 In my [opening note](/journal/2026-10-02-learning-from-feedback-in-peptide-discovery), I asked whether feedback could improve computational peptide discovery. The immediate test is narrower: in a 100-query campaign over nearly 100,000 peptides, can an adaptive selection policy recover positive screen calls faster than an allele-specific NetMHCpan ranking? Before choosing a learning algorithm, I needed a dataset that could support that comparison.
 
 ## The screening task

@@ -103,7 +103,7 @@ test('public homepage introduces exploratory research and a working contact path
   assert.match(html, /peptide–MHC binding/);
   assert.match(html, /<section class="home-project[^\"]*"[\s\S]*href="\/research\/peptide-mhc-binding"[^>]*>Explore the project/);
   assert.match(html, /href="\/platform"[^>]*>Explore the platform/);
-  assert.equal(html.match(/href="mailto:contact@nextmotionai\.com"/g)?.length, 2);
+  assert.equal(html.match(/href="mailto:contact@nextmotionai\.com"/g)?.length, 3);
   assert.doesNotMatch(html, /Scroll to explore|EVIDENCE FOR THE PLATFORM|START A CONVERSATION/i);
   assert.doesNotMatch(html, /WeChat|Discord/);
 });
@@ -208,7 +208,7 @@ test('project page highlights a three-milestone research roadmap', () => {
   assert.match(progress, /LATEST NOTE/);
   assert.match(progress, /next research stage/);
   assert.match(progress, /2026-10-12-strong-baseline-peptide-screening/);
-  assert.match(progress, /href="\/journal"/);
+  assert.match(progress, /href="https:\/\/www\.linkedin\.com\/company\/nextmotionai\/"[^>]*>Follow on LinkedIn/);
   assert.doesNotMatch(html, /class="project-status|class="research-project/);
 });
 
